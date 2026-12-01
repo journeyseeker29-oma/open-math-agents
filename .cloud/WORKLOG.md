@@ -1,3 +1,9 @@
+STATUS: DONE (pre-empted, 2026-12-02 local session)
+
+vaedprasad filed a full proof, PR #135378 (opened 2026-11-30, passed the checker, awaiting merger).
+Our proof would be a duplicate. Cloud runs never saved work: git push 403 (Claude GitHub App
+not installed on org journeyseeker29-oma) and lakecache.blob.core.windows.net blocked (no Mathlib cache).
+
 STATUS: IN PROGRESS
 
 ## DONE SO FAR
