@@ -1,32 +1,44 @@
 import OMAReductions.R_OeisA2426_conjecture_R1_H2_R1
-import Mathlib.Data.Nat.Choose.Lucas
-import Mathlib.Data.Nat.Choose.Central
+import Mathlib
 
 -- Reduction OeisA2426.conjecture.R1.H2.R1.H2.R1 of step OeisA2426.conjecture.R1.H2.R1.H2
 -- Credit: @journeyseeker29-dotcom
 
-/-! Proved here: the central trinomial coefficient satisfies
-`a n ≡ 1 + 2 * (number of 1-bits of n above bit 0)  (mod 4)`.
-Indeed `a n = ∑ₖ C(n, 2k) C(2k, k)`, `C(2k, k) = 2 C(2k - 1, k)` for `k ≥ 1`, and by Lucas'
-theorem mod 2, `C(2k - 1, k)` is odd exactly when `k` is a power of two, while
-`C(n, 2 ^ (j + 1)) ≡ ⌊n / 2 ^ (j + 1)⌋ (mod 2)` is bit `j + 1` of `n`.
-Hence for even `n` with an odd number of 1-bits, `a n ≡ 3 (mod 4)`; since `4 ∣ n ^ 2`, such
-`n` never satisfies `a n ≡ 1 (mod n ^ 2)`. (Checked numerically against the definition for
-`n < 400`.) The remaining cases are odd `n` (`H1`) and even `n` with an even number of 1-bits
-above bit 0 (`H2`). -/
+/-! Two cases are proved here.
+
+(1) Mod 4: `a n ≡ 1 + 2 * (number of 1-bits of n above bit 0)  (mod 4)`.
+`a n = ∑ₖ C(n, 2k) C(2k, k)`, `C(2k, k) = 2 C(2k - 1, k)` for `k ≥ 1`, and by Lucas' theorem
+mod 2, `C(2k - 1, k)` is odd exactly when `k` is a power of two, while
+`C(n, 2 ^ (j + 1)) ≡ ⌊n / 2 ^ (j + 1)⌋ (mod 2)`. So an even `n` with an odd number of 1-bits has
+`a n ≡ 3 (mod 4)`, impossible when `a n ≡ 1 (mod n ^ 2)` since `4 ∣ n ^ 2`.
+
+(2) Lucas property: for every prime `p`, `a (p m + r) ≡ a m * a r (mod p)` when `r < p`, because
+`a n` is the coefficient of `X ^ n` in `T ^ n`, `T = X + (X ^ 2 + 1)`, and over `ZMod p` we have
+`T ^ p = T (X ^ p)` (Frobenius). Hence `a n ≡ ∏ a d (mod p)` over the base-`p` digits `d` of `n`.
+If some prime `p ∣ n` has digit product `≢ 1 (mod p)`, then `a n ≢ 1 (mod p)`, so
+`a n ≢ 1 (mod n ^ 2)`. For `p = 3`, `a 2 = 3`, so this covers every multiple of `3` with a digit
+`2` in base `3` (almost all of them).
+
+Both checked numerically against the definition. The remaining steps are the composites where
+no prime factor sees a digit product `≢ 1`: odd `n` (`H1`), and even `n` with an even number of
+1-bits above bit 0 (`H2`). -/
 
 namespace OMA.R_OeisA2426_conjecture_R1_H2_R1_H2_R1
 
 open OeisA2426
 
-/-- Odd `n` with at least two distinct prime factors. -/
+/-- Odd `n` with at least two distinct prime factors, invisible to the Lucas criterion. -/
 def H1 : Prop :=
-  ∀ n : ℕ, 3 < n → n.primeFactors.Nontrivial → Odd n → ¬ a n ≡ 1 [MOD n ^ 2]
+  ∀ n : ℕ, 3 < n → n.primeFactors.Nontrivial → Odd n →
+    (∀ p : ℕ, p.Prime → p ∣ n → ((Nat.digits p n).map a).prod % p = 1) →
+    ¬ a n ≡ 1 [MOD n ^ 2]
 
-/-- Even `n` with at least two distinct prime factors and an even number of 1-bits above bit 0. -/
+/-- Even `n` with an even number of 1-bits above bit 0, invisible to the Lucas criterion. -/
 def H2 : Prop :=
   ∀ n : ℕ, 3 < n → n.primeFactors.Nontrivial → Even n →
-    (∑ j ∈ Finset.range n, n / 2 ^ (j + 1) % 2) % 2 = 0 → ¬ a n ≡ 1 [MOD n ^ 2]
+    (∑ j ∈ Finset.range n, n / 2 ^ (j + 1) % 2) % 2 = 0 →
+    (∀ p : ℕ, p.Prime → p ∣ n → ((Nat.digits p n).map a).prod % p = 1) →
+    ¬ a n ≡ 1 [MOD n ^ 2]
 
 lemma lucas2 (N K : ℕ) :
     N.choose K % 2 = ((N % 2).choose (K % 2) * (N / 2).choose (K / 2)) % 2 :=
@@ -146,20 +158,140 @@ lemma a_mod_four (n : ℕ) :
   rw [hsplit]
   omega
 
+open Polynomial in
+lemma coeff_sq_pow (q : ℕ) :
+    ((X ^ 2 + 1 : ℕ[X]) ^ q).coeff q = if Even q then q.choose (q / 2) else 0 := by
+  rw [add_pow, finsetSum_coeff]
+  simp only [one_pow, mul_one, ← pow_mul, coeff_mul_natCast, coeff_X_pow, ite_mul, one_mul,
+    zero_mul, Nat.cast_id]
+  split_ifs with hq
+  · obtain ⟨t, ht⟩ := hq
+    have hc : ∀ i, (q = 2 * i) ↔ (i = t) := fun i => by omega
+    simp only [hc]
+    rw [Finset.sum_ite_eq', if_pos (Finset.mem_range.mpr (by omega)), show q / 2 = t by omega]
+  · refine Finset.sum_eq_zero (fun i _ => if_neg ?_)
+    rintro rfl
+    exact hq ⟨i, by ring⟩
+
+open Polynomial in
+lemma a_eq_coeff (n : ℕ) : a n = ((X + (X ^ 2 + 1) : ℕ[X]) ^ n).coeff n := by
+  rw [add_pow, finsetSum_coeff]
+  have h1 : ∀ m ∈ Finset.range (n + 1),
+      (X ^ m * (X ^ 2 + 1 : ℕ[X]) ^ (n - m) * (n.choose m : ℕ[X])).coeff n =
+      (if Even (n - m) then (n - m).choose ((n - m) / 2) else 0) * n.choose m := by
+    intro m hm
+    rw [Finset.mem_range] at hm
+    rw [coeff_mul_natCast, coeff_X_pow_mul', if_pos (by omega), coeff_sq_pow, Nat.cast_id]
+  rw [Finset.sum_congr rfl h1]
+  have hrefl := Finset.sum_range_reflect
+    (fun j => (if Even j then j.choose (j / 2) else 0) * n.choose j) (n + 1)
+  have h2 : ∀ m ∈ Finset.range (n + 1),
+      (if Even (n - m) then (n - m).choose ((n - m) / 2) else 0) * n.choose m =
+      (fun j => (if Even j then j.choose (j / 2) else 0) * n.choose j) (n + 1 - 1 - m) := by
+    intro m hm
+    rw [Finset.mem_range] at hm
+    simp only [show n + 1 - 1 - m = n - m by omega, Nat.choose_symm (show m ≤ n by omega)]
+  rw [Finset.sum_congr rfl h2, hrefl]
+  simp only [ite_mul, zero_mul]
+  rw [← Finset.sum_filter]
+  have hset : (Finset.range (n + 1)).filter (fun j => Even j) =
+      (Finset.range (n / 2 + 1)).image (fun k => 2 * k) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+    constructor
+    · rintro ⟨hj, t, rfl⟩
+      exact ⟨t, by omega, by ring⟩
+    · rintro ⟨k, hk, rfl⟩
+      exact ⟨by omega, k, by ring⟩
+  rw [hset, Finset.sum_image (fun x _ y _ h => by omega)]
+  unfold OeisA2426.a
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [show 2 * k / 2 = k by omega, mul_comm]
+
+open Polynomial in
+lemma aZ (p : ℕ) [Fact p.Prime] (n : ℕ) :
+    ((a n : ℕ) : ZMod p) = ((X + (X ^ 2 + 1) : (ZMod p)[X]) ^ n).coeff n := by
+  rw [a_eq_coeff n]
+  have h : (X + (X ^ 2 + 1) : (ZMod p)[X]) =
+      (X + (X ^ 2 + 1) : ℕ[X]).map (Nat.castRingHom (ZMod p)) := by simp
+  rw [h, ← Polynomial.map_pow, coeff_map]
+  simp
+
+open Polynomial in
+lemma lucas_coeff (p : ℕ) [hp : Fact p.Prime] (m r : ℕ) (hr : r < p) :
+    ((X + (X ^ 2 + 1) : (ZMod p)[X]) ^ (p * m + r)).coeff (p * m + r) =
+      ((X + (X ^ 2 + 1) : (ZMod p)[X]) ^ m).coeff m *
+        ((X + (X ^ 2 + 1) : (ZMod p)[X]) ^ r).coeff r := by
+  set T : (ZMod p)[X] := X + (X ^ 2 + 1) with hTdef
+  have hp0 : 0 < p := hp.out.pos
+  have hexp : T ^ p = expand (ZMod p) p T := (ZMod.expand_card T).symm
+  have hT : T.natDegree ≤ 2 := by rw [hTdef]; compute_degree!
+  have hsplit : T ^ (p * m + r) = expand (ZMod p) p (T ^ m) * T ^ r := by
+    rw [pow_add, pow_mul, hexp, map_pow]
+  rw [hsplit, coeff_mul, Finset.sum_eq_single (p * m, r)]
+  · rw [coeff_expand hp0, if_pos (dvd_mul_right p m), Nat.mul_div_cancel_left m hp0]
+  · rintro ⟨i, j⟩ hij hne
+    have hij' : i + j = p * m + r := by simpa using hij
+    simp only
+    rw [coeff_expand hp0]
+    split_ifs with hdiv
+    · obtain ⟨t, rfl⟩ := hdiv
+      rcases lt_trichotomy t m with h | h | h
+      · have hle : p * (t + 1) ≤ p * m := Nat.mul_le_mul_left p h
+        have hj : 2 * r < j := by rw [mul_add, mul_one] at hle; omega
+        have hdeg : (T ^ r).natDegree < j :=
+          lt_of_le_of_lt (natDegree_pow_le.trans (by nlinarith)) hj
+        rw [coeff_eq_zero_of_natDegree_lt hdeg, mul_zero]
+      · subst h
+        exact absurd (show (p * t, j) = (p * t, r) by rw [show j = r by omega]) hne
+      · have hle : p * (m + 1) ≤ p * t := Nat.mul_le_mul_left p h
+        rw [mul_add, mul_one] at hle
+        omega
+    · rw [zero_mul]
+  · intro h
+    exact absurd (by simp) h
+
+lemma lucas_a (p : ℕ) [Fact p.Prime] (m r : ℕ) (hr : r < p) :
+    ((a (p * m + r) : ℕ) : ZMod p) = ((a m : ℕ) : ZMod p) * ((a r : ℕ) : ZMod p) := by
+  rw [aZ, aZ, aZ, lucas_coeff p m r hr]
+
+lemma a_digits (p : ℕ) [hp : Fact p.Prime] (n : ℕ) :
+    ((a n : ℕ) : ZMod p) = ((((Nat.digits p n).map a).prod : ℕ) : ZMod p) := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp [OeisA2426.a]
+    · rw [Nat.digits_def' hp.out.one_lt hn, List.map_cons, List.prod_cons, Nat.cast_mul,
+        ← ih (n / p) (Nat.div_lt_self hn hp.out.one_lt)]
+      conv_lhs => rw [← Nat.div_add_mod n p]
+      rw [lucas_a p (n / p) (n % p) (Nat.mod_lt _ hp.out.pos), mul_comm]
+
 theorem main : H1 → H2 → OMA.R_OeisA2426_conjecture_R1_H2_R1.H2 := by
   intro h1 h2 n hn hnt hcong
-  rcases Nat.even_or_odd n with he | ho
-  · by_cases hs : (∑ j ∈ Finset.range n, n / 2 ^ (j + 1) % 2) % 2 = 0
-    · exact h2 n hn hnt he hs hcong
-    · have hs1 : (∑ j ∈ Finset.range n, n / 2 ^ (j + 1) % 2) % 2 = 1 := by omega
-      have h4 := a_mod_four n
-      rw [hs1] at h4
-      have hdiv : 4 ∣ n ^ 2 := by
-        obtain ⟨t, rfl⟩ := he
-        exact ⟨t ^ 2, by ring⟩
-      have h41 := hcong.of_dvd hdiv
-      unfold Nat.ModEq at h41
-      omega
-  · exact h1 n hn hnt ho hcong
+  by_cases hall : ∀ p : ℕ, p.Prime → p ∣ n → ((Nat.digits p n).map a).prod % p = 1
+  · rcases Nat.even_or_odd n with he | ho
+    · by_cases hs : (∑ j ∈ Finset.range n, n / 2 ^ (j + 1) % 2) % 2 = 0
+      · exact h2 n hn hnt he hs hall hcong
+      · have hs1 : (∑ j ∈ Finset.range n, n / 2 ^ (j + 1) % 2) % 2 = 1 := by omega
+        have h4 := a_mod_four n
+        rw [hs1] at h4
+        have hdiv : 4 ∣ n ^ 2 := by
+          obtain ⟨t, rfl⟩ := he
+          exact ⟨t ^ 2, by ring⟩
+        have h41 := hcong.of_dvd hdiv
+        unfold Nat.ModEq at h41
+        omega
+    · exact h1 n hn hnt ho hall hcong
+  · push Not at hall
+    obtain ⟨p, hp, hpn, hne⟩ := hall
+    have : Fact p.Prime := ⟨hp⟩
+    have h1p : a n ≡ 1 [MOD p] := hcong.of_dvd (dvd_pow hpn (by norm_num))
+    have hz : ((a n : ℕ) : ZMod p) = ((1 : ℕ) : ZMod p) :=
+      (ZMod.natCast_eq_natCast_iff _ _ _).mpr h1p
+    rw [a_digits p n] at hz
+    have hmod := (ZMod.natCast_eq_natCast_iff' _ _ _).mp hz
+    rw [Nat.mod_eq_of_lt hp.one_lt] at hmod
+    exact hne hmod
 
 end OMA.R_OeisA2426_conjecture_R1_H2_R1_H2_R1
