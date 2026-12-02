@@ -15,6 +15,13 @@ STATUS: IN PROGRESS (Sidon arxiv-2107.05744.R3.H1)
   Other screened & skipped as open-in-disguise: Erdos470 R2.H2.R2.H2 (no n<1e6), OeisA67599 R1.H1 (no PRP t<=30),
   mo-297601.R1.H1, Erdos366 R1.H1.R1.H1, oeis-a356037.R1.H1 (Pollock), OeisA153330 R1.H3, a087707/a085068 Collatz sieves.
 
+- 02:31 UTC: tools/check.sh pipeline verified (first compile of the Erdos1052 import chain takes ~17 min).
+  PROOF TEMPLATE once ECM finds a divisor w of 17^E+1 with w % 6 = 5 (or prime p = -1 mod 5/7/11/31):
+    set_option exponentiation.threshold 2048 in
+    theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R3_H3_R2_H1_R1_H1_R1.H1 :=
+      Or.inl ⟨w, by norm_num, Nat.dvd_of_mod_eq_zero (by norm_num)⟩
+  (norm_num evaluates (17^1024+1) % m in ~1 s; tested.) ECM logs in session scratchpad only (not persistent).
+
 ## CURRENT FILE STATE
 - no Lean file yet (no proof). .cloud/sidg.c = Sidon-set search in any product of cyclic groups
   (usage: ./sidg K nodeLimit m1 m2 ...; reports whether missing set is a subgroup).
