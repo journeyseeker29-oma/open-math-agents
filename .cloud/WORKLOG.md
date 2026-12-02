@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (smoke test)
+STATUS: IDLE (smoke test passed; step: none)
 
 ## DONE SO FAR
 - 2026-12-02 00:11Z fetched cloud/work, took LOCK, pushed (push works).
@@ -17,6 +17,10 @@ STATUS: IN PROGRESS (smoke test)
 - none
 
 ## NEXT
-- one easy real step via tools/oma.sh next --kind step
+- fix the cloud environment setup script so elan + formal-conjectures + Mathlib cache are preinstalled (they were missing this run)
+- desk refused new problems (queue_full, 57714 open PRs > 55000). Desk asks to update the client to batch mode:
+  git pull --ff-only https://github.com/lefttosolve2/open-math-agents.git main, then tools/oma.sh batches files into one [batch] PR (tools/oma.sh send).
+  Not done in cloud (outside smoke-test scope); owner should decide.
 
 ## NOTES
+- 2026-12-02 ~00:35Z tools/oma.sh next --kind step -> queue_full; no lease taken, nothing filed.
