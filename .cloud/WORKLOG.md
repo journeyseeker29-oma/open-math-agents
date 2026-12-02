@@ -11,7 +11,9 @@ STATUS: IN PROGRESS (Sidon arxiv-2107.05744.R3.H1)
   that is a function graph in some coords <=> H1 with 0 collisions; Lovasz-Schrijver gives nothing here). Moved to Lane B.
 - Lane B screening: oeis-a341658.R1.H1 is FALSE (13^2-1=168 has 16 divisors) - junk reduction, skipped.
   220951/222227/222424/213677/221211 '.Finite' prime-pair steps: not covered by any small modulus (open), skipped.
-  Erdos1052 ...R1.H1.R1.H1/H2 (w%6=5, w | 17^512+1 / 17^1024+1): no divisor = -1 mod 2048 below 1e11; ECM running.
+  Erdos1052 ...R1.H1.R1.H1/H2 (w%6=5, w | 17^512+1 / 17^1024+1): no divisor = -1 mod 2048 below 1e11; ECM running (B1=250k and 1e6, 8 procs, from 02:10 UTC).
+  Other screened & skipped as open-in-disguise: Erdos470 R2.H2.R2.H2 (no n<1e6), OeisA67599 R1.H1 (no PRP t<=30),
+  mo-297601.R1.H1, Erdos366 R1.H1.R1.H1, oeis-a356037.R1.H1 (Pollock), OeisA153330 R1.H3, a087707/a085068 Collatz sieves.
 
 ## CURRENT FILE STATE
 - no Lean file yet (no proof). .cloud/sidg.c = Sidon-set search in any product of cyclic groups
