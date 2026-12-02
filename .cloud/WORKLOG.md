@@ -42,6 +42,10 @@ EQUIVALENT FORMS (all proved, all circular w.r.t. the goal):
   L-parallel line once. Product over all xi: if no Shat vanishes then Sum_L k_L < (p^2-1)/2.
   Hence ANY argument giving k_L >= (p-1)/2 for all L (i.e. projected power sums P_1..P_{(p-3)/2} vanish in every
   direction <=> bivariate moments of S of degree <= (p-3)/2 vanish) finishes the proof.
+- NEW VERIFICATION p=13 (.cloud/sidon_three.c, WLOG S contains (0,0),(0,1),(1,0) by affine transitivity on
+  non-collinear triples): exhaustive, 11 sets through those 3 points, ALL have missing set = a line (321M nodes, 2 min).
+  p=11 same (9 sets, 1.3 s). p=17 estimated ~1e12 nodes: not run.
+- Sidon sets of size p-1 with 3 COLLINEAR points exist (p=7: size 6, p=11: size 10), so 'Sidon => arc' needs |S|=p.
 DEAD ENDS: all second-order identities (Parseval, energy, f-moments, mod-p power-sum identities
   Sum_{x,y}(u.(x-y))^k = -Sum_M (u.t)^k, sum identity with B = complement of S+S) are consistent with every
   configuration and give nothing (verified algebraically); per-direction 1-D constraints c*c~ = p+p.delta-m
