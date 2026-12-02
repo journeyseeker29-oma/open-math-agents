@@ -7,6 +7,12 @@ STATUS: IN PROGRESS (Sidon arxiv-2107.05744.R3.H1)
   these conjectures"; no partial results. arXiv 2111.08886 (Sidon polynomials over F_q x F_q) also lists it as open.
   No later solution found by web search (2026-12-02). Planar functions over F_p quadratic: Gluck / Ronyai-Szonyi / Hiramine.
 
+- RUN 2 (2026-12-02 02:07 UTC): lock taken. Lane A: no new idea beyond run 1 (direction-count/Redei view: Sidon p-set
+  that is a function graph in some coords <=> H1 with 0 collisions; Lovasz-Schrijver gives nothing here). Moved to Lane B.
+- Lane B screening: oeis-a341658.R1.H1 is FALSE (13^2-1=168 has 16 divisors) - junk reduction, skipped.
+  220951/222227/222424/213677/221211 '.Finite' prime-pair steps: not covered by any small modulus (open), skipped.
+  Erdos1052 ...R1.H1.R1.H1/H2 (w%6=5, w | 17^512+1 / 17^1024+1): no divisor = -1 mod 2048 below 1e11; ECM running.
+
 ## CURRENT FILE STATE
 - no Lean file yet (no proof). .cloud/sidg.c = Sidon-set search in any product of cyclic groups
   (usage: ./sidg K nodeLimit m1 m2 ...; reports whether missing set is a subgroup).
