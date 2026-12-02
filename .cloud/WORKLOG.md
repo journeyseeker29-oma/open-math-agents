@@ -8,9 +8,41 @@ STATUS: IN PROGRESS (Sidon arxiv-2107.05744.R3.H1)
   No later solution found by web search (2026-12-02). Planar functions over F_p quadratic: Gluck / Ronyai-Szonyi / Hiramine.
 
 ## CURRENT FILE STATE
-- no Lean file yet (no proof).
+- no Lean file yet (no proof). .cloud/sidg.c = Sidon-set search in any product of cyclic groups
+  (usage: ./sidg K nodeLimit m1 m2 ...; reports whether missing set is a subgroup).
 
 ## NEXT
-- math attempts (see NOTES), record DEAD ENDs.
+- No proof found in run 1 (00:50-~02:00 UTC). Untried directions worth a future run:
+  (a) adapt the Galois/cyclotomic proof of Redei's factorization theorem (G = A+B, |A| prime) to the
+      dichotomy below; (b) Segre route: prove Sidon => arc (no 3 collinear), then p-arc in conic (Segre/Voloch);
+  (c) char-p group ring R=F_p[X,Y]/(X^p,Y^p): show order v(s) >= (p-1)/2 (moments of S of degree <= (p-3)/2 vanish).
 
 ## NOTES
+EXPERIMENTS (sidg.c, all exhaustive, sets normalised to contain 0):
+- Z_5 x Z_5: 120 sets, all with subgroup M. Z_3^4 (q=9, size 9): 1,516,320 sets, ALL subgroup M (so conjecture
+  also holds for F_9^2). Z_9 x Z_9: NO Sidon set of size 9 at all. Z_25 (300 sets) and Z_49 (686 sets): EVERY
+  Sidon set of size p has NON-subgroup M. => any proof must use exponent p (F_p-linear / char-p / Q(zeta_p)
+  structure); pure counting/second-moment arguments cannot work (they hold verbatim in Z_{p^2}).
+EQUIVALENT FORMS (all proved, all circular w.r.t. the goal):
+- M := {0} u missing diffs (|M|=p, M=-M). K := #{(z,w) in M^2 : z-w notin M}. f(P) := |S n (P+M)|.
+  Sum_P f = p^2, f=1 on S, Sum_P f^2 = p^2 + K. Goal <=> K=0 <=> f == 1 <=> S (+) M = G is a TILING
+  (then Redei's factorization theorem gives M subgroup immediately; S cannot be a subgroup).
+- Fourier: goal <=> for every xi != 0, Mhat(xi) in {0,p} <=> for every direction L, M either lies in L or meets
+  every line parallel to L exactly once. K = p^-2 Sum_{xi!=0} (p-Mhat)Mhat^2 (each term >= 0).
+- Additive energy of order 3: E_3(S) = #{x1+x2+x3=y1+y2+y3} = p^4+p^3-p^2+K, so goal <=> E_3(S) <= p^4+p^3-p^2
+  <=> Sum_g (r_3(g)-p)^2 = p^3-p^2 (r_3 = 1_S*1_S*1_S).
+- Incidence structure (points G, blocks S+z): partial linear space, v=b=p^2, k=r=p; goal <=> 'semiplane' axiom
+  (through P not on a block B at most one block disjoint from B); average number of such blocks is exactly 1.
+- Char p: in R=F_p[G]=F_p[X,Y]/(X^p,Y^p), s*sbar = (XY)^{p-1} - m. A p-subset T has order v(t) <= p-1 with
+  equality iff T is a line (min-weight codewords of the AG(2,p) line code / GRM, Delsarte-Goethals-MacWilliams).
+  If v(s)=k<(p-1)/2 then v(m)=2k and lead(m) = +-lead(s)^2. Goal <=> v(m)=p-1; suffices v(s)>=(p-1)/2.
+  Parabola: v(s) = (p-1)/2 exactly (lead form ~ Y^{(p-1)/2}).
+- Norm bound (Q(zeta_p), pi=1-zeta): k_L := v_pi(Shat(xi)) for xi on dual line of L. If Shat != 0 there:
+  p^{2k_L} <= N(|Shat|^2) <= (p N_L/(p-1))^{p-1}, so k_L <= (p-1)/2, equality only if N_L=p-1 and M meets every
+  L-parallel line once. Product over all xi: if no Shat vanishes then Sum_L k_L < (p^2-1)/2.
+  Hence ANY argument giving k_L >= (p-1)/2 for all L (i.e. projected power sums P_1..P_{(p-3)/2} vanish in every
+  direction <=> bivariate moments of S of degree <= (p-3)/2 vanish) finishes the proof.
+DEAD ENDS: all second-order identities (Parseval, energy, f-moments, mod-p power-sum identities
+  Sum_{x,y}(u.(x-y))^k = -Sum_M (u.t)^k, sum identity with B = complement of S+S) are consistent with every
+  configuration and give nothing (verified algebraically); per-direction 1-D constraints c*c~ = p+p.delta-m
+  are satisfiable by many non-uniform c. Literature: Eberhard-Manners say they have no approach.
