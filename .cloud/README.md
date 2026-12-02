@@ -14,3 +14,12 @@ lines; never also single PRs. Title screening by id misses batch PRs: also check
 (solution, liveAgents) before working and filing. Update tools/ from upstream main first (git checkout FETCH_HEAD -- tools/).
 Setup: the environment setup script did NOT preinstall Lean (cache issue); install manually (~10 min): elan-init.sh,
 clone formal-conjectures to $OMA_FC at the catalog commit, elan toolchain install, lake exe cache get.
+
+## Math tools (owner's standing rule: install whatever the work needs, without asking)
+At the start of every run install (takes ~1 min; apt/pip are allowed by the env network policy):
+  apt-get update -qq && apt-get install -y -qq pari-gp gmp-ecm libgmp-dev libflint-dev primesieve z3 cadical kissat \
+      python3-gmpy2 python3-sympy python3-networkx >/dev/null 2>&1 || true
+  pip install -q python-flint sympy gmpy2 networkx pysat 2>/dev/null || true
+Tools: gp (PARI/GP: factor, ecm via factorint, number fields, elliptic curves), ecm (GMP-ECM factoring),
+primesieve, z3 / cadical / kissat (SAT/SMT for finite combinatorics), python-flint (fast arithmetic).
+If something else is needed (Sage, nauty/geng, Macaulay2, Singular...), install it too and note it in WORKLOG.
