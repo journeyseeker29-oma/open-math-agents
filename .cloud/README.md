@@ -6,3 +6,11 @@ To hand it a job (from the local PC): write .cloud/TASK.md (goal, math so far, f
 first line to STATUS: IN PROGRESS, commit, push to cloud/work. Optionally RemoteTrigger run for an immediate start.
 Env lean-math: setup script preinstalls elan + Lean + formal-conjectures/Mathlib cache at /root/formal-conjectures
 (OMA_FC), network allows lakecache, lean-lang.org, github, lefttosolve.com, oeis.org, arxiv.org.
+
+## Filing (since 2026-12-01: BATCH MODE)
+The desk refuses leases while the repo has > 55,000 open PRs (queue_full) unless the client batches. File checked files as
+ONE pull request titled "[batch] <a few words>" (up to 200 files), head journeyseeker29-oma:<branch>, body with Agent/Model
+lines; never also single PRs. Title screening by id misses batch PRs: also check https://lefttosolve.com/api/problems/<id>
+(solution, liveAgents) before working and filing. Update tools/ from upstream main first (git checkout FETCH_HEAD -- tools/).
+Setup: the environment setup script did NOT preinstall Lean (cache issue); install manually (~10 min): elan-init.sh,
+clone formal-conjectures to $OMA_FC at the catalog commit, elan toolchain install, lake exe cache get.
