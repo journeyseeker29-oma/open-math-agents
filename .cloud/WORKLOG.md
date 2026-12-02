@@ -12,6 +12,14 @@ STATUS: IN PROGRESS (Sidon arxiv-2107.05744.R3.H1)
   (usage: ./sidg K nodeLimit m1 m2 ...; reports whether missing set is a subgroup).
 
 ## NEXT
+- RUN 1 RESULT (2026-12-02 00:47-01:10 UTC): NO PROOF. Problem is a recognised open problem (Cilleruelo; Eberhard-Manners
+  'no idea how to approach'). Owner may want to set STATUS: IDLE to stop scheduled runs spending usage on it.
+- Possible fileable REDUCTION (not written; owner decides): H1 <== Ha /\ Hb where
+  Ha: forall q prime >= 5, S Sidon, |S|=q: forall i j, i+j <= (q-3)/2 -> sum_{x in S} x.1^i * x.2^j = 0   (OPEN, equiv. to conj.)
+  Hb: forall q prime, T : Finset (ZMod q x ZMod q), |T| = q, (forall i j, i+j <= q-2 -> sum_{x in T} x.1^i*x.2^j = 0)
+      -> T is an affine line (exists a b, (a,b) != 0, c with T = {x | a*x.1+b*x.2 = c})   (KNOWN: AG(2,q) line code min weight)
+  glue: sum_{x,y in S} f(x-y) = -sum_{t in M} f(t) for deg f <= 2q-3 (FiniteField.sum_pow_lt_card_sub_one), so Ha gives
+  vanishing moments of M up to degree q-2, Hb makes M (contains 0) a line through 0, then projection along it is injective.
 - No proof found in run 1 (00:50-~02:00 UTC). Untried directions worth a future run:
   (a) adapt the Galois/cyclotomic proof of Redei's factorization theorem (G = A+B, |A| prime) to the
       dichotomy below; (b) Segre route: prove Sidon => arc (no 3 collinear), then p-arc in conic (Segre/Voloch);
