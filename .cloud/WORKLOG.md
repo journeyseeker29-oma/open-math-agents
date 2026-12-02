@@ -22,6 +22,10 @@ STATUS: IN PROGRESS (Sidon arxiv-2107.05744.R3.H1)
       Or.inl ⟨w, by norm_num, Nat.dvd_of_mod_eq_zero (by norm_num)⟩
   (norm_num evaluates (17^1024+1) % m in ~1 s; tested.) ECM logs in session scratchpad only (not persistent).
 
+- RUN 2 END 03:39 UTC: ECM found NO factor. Curves done on (17^E+1)/2: E=512: 166 @B1=250k + ~320 @B1=1e6;
+  E=1024: 56 @B1=250k + ~105 @B1=1e6 (so no factor up to ~25-28 digits is likely). Nothing filed this run.
+  Next run options: continue ECM at B1=3e6 (t35) on E=512 first (630 digits, ~15 s/curve); Lane A still has no new idea.
+
 ## CURRENT FILE STATE
 - no Lean file yet (no proof). .cloud/sidg.c = Sidon-set search in any product of cyclic groups
   (usage: ./sidg K nodeLimit m1 m2 ...; reports whether missing set is a subgroup).
