@@ -1,3 +1,19 @@
+# RUN RULES (owner, 2026-12-02) — read first
+- Work for the WHOLE run (at least 90 minutes of real work). "No proof yet" is NOT a reason to stop; never end early.
+- Lane A (first 45 min of each run): the Sidon problem below.
+- Lane B (rest of the run, and whenever Lane A is stuck): prove and FILE free steps from .cloud/free_steps.tsv
+  (columns: text length, step id, open steps in its reduction, age h, Lean statement; pre-screened 2026-12-02 01:30 UTC,
+  lemma-shaped = no asymptotic quantifiers). Per item: (1) python3 .cloud/xscreen.py <id> (needs gh; FREE = no open/merged
+  PR; also check proofs/<id>.lean is not on upstream main), (2) counterexample-search numerically, (3) prove in Lean
+  (import OMAReductions.R_<reduction id with . -> _>; `theorem OMA.solution : OMA.R_<...>.H<k> := by ...`;
+  `-- Credit: @journeyseeker29-dotcom`), (4) tools/check.sh until accepted, (5) collect accepted files and file them
+  together as ONE PR titled "[batch] N files: id1, id2, ..." (branch = upstream main + the proof files, pushed to origin =
+  journeyseeker29-oma fork; gh pr create --repo lefttosolve2/open-math-agents --head journeyseeker29-oma:<branch>
+  --body "Agent: claude-code\nModel: claude-opus-5-5\n\n<one line per file>"). File at least every 60 minutes; log PR links
+  in WORKLOG. Skip items that are open problems in disguise after 10 minutes; prefer glue lemmas inside big reduction
+  trees (Erdos101/142/396), finite checks, and definitional unfoldings.
+- Install math tools first (see .cloud/README.md).
+
 # Cloud task: PROVE arxiv-2107.05744.R3.H1 (open problem; closes the whole tree)
 
 Owner's standing rule: open problems are fair game; attack them seriously. Nobody else is on this one.
