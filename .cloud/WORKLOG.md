@@ -1,4 +1,5 @@
-STATUS: IN PROGRESS (Sidon arxiv-2107.05744.R3.H1)
+STATUS: IDLE (owner paused the cloud schedule 2026-12-02 ~03:10 UTC)
+
 
 ## DONE SO FAR
 - 2026-12-02 00:50 UTC cloud run: lock taken; Lean toolchain present (~/.elan, /root/formal-conjectures).
